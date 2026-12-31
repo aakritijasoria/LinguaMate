@@ -51,6 +51,19 @@ LinguaMate/
 └── README.md
 ```
 
+## 📸 Project Screenshots
+
+### Homepage
+![LinguaMate Homepage](screenshots/homepage.png)
+
+### Sentence Correction
+![Sentence Correction](screenshots/sentence-correction-1.png)
+
+![Sentence Correction Explanation](screenshots/sentence-correction-2.png)
+
+### AI Tutor Chatbot
+![AI Tutor](screenshots/ai-tutor.png)
+
 ## ⚙️ Installation & Setup
 
 1. Clone the repository:
