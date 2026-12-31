@@ -1,0 +1,664 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaMate | AI Tutor</title>
+    <link rel="stylesheet" href="{% static 'tutor/style.css' %}">
+</head>
+
+<body class="{% if request.GET.widget == '1' %}chat-widget-mode{% endif %}">
+
+    
+<header id="mainHeader">
+
+    <div class="header-content">
+
+        <div class="brand">
+
+            <div class="logo-icon">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#9876e8"/>
+                            <stop offset="100%" stop-color="#e18bd2"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path d="M7 17 Q20 11 32 21 Q44 11 57 17 L57 49 Q44 43 32 53 Q20 43 7 49 Z"
+                          fill="url(#logoGradient)" stroke="#49346d" stroke-width="2.5"
+                          stroke-linejoin="round"/>
+
+                    <path d="M32 21 V53" stroke="#fff" stroke-width="2.5"/>
+
+                    <path d="M13 24 Q22 21 28 27 M13 31 Q22 28 28 34
+                             M51 24 Q42 21 36 27 M51 31 Q42 28 36 34"
+                          fill="none" stroke="#fff" stroke-width="2"
+                          stroke-linecap="round"/>
+
+                    <path d="M48 5 L50 11 L56 13 L50 15 L48 21 L46 15 L40 13 L46 11 Z"
+                          fill="#f4b5e5"/>
+                </svg>
+            </div>
+
+            <h1>LinguaMate</h1>
+            <span>Welcome to LinguaMate!</span>
+
+        </div>
+
+        <div class="header-right">
+
+            <p>Your Personal AI Language Learning Assistant</p>
+
+            <button id="themeToggle" type="button">
+                🌙 Dark Mode
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+    
+<main class="chat-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="chat-sidebar" id="chatSidebar">
+
+      
+<div class="sidebar-top">
+
+    <div class="sidebar-heading">
+        <h3>💬 My Chats</h3>
+    </div>
+
+    <button type="button" id="newChatBtn" class="new-chat-btn">
+        + New Chat
+    </button>
+
+</div>
+
+
+        <div class="chat-history-section">
+
+            <p class="history-heading">CHAT HISTORY</p>
+
+            <div class="chat-history-list" id="chatHistoryList">
+
+                {% for item in conversations %}
+                <div class="history-item">
+
+                    <a href="{% url 'chatbot' %}?chat={{ item.id }}{% if request.GET.widget == '1' %}&widget=1{% endif %}"
+                       class="history-link {% if conversation.id == item.id %}active{% endif %}">
+                        <span>💬</span>
+                        <span class="history-title">{{ item.title }}</span>
+                    </a>
+
+                    <button type="button"
+                            class="delete-chat-btn"
+                            data-id="{{ item.id }}"
+                            title="Delete chat">
+                        🗑️
+                    </button>
+
+                </div>
+                {% empty %}
+
+                <p class="empty-history">No conversations yet.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <div class="sidebar-footer">
+            <span>✨ LinguaMate AI Tutor</span>
+        </div>
+
+    </aside>
+
+
+    <!-- RIGHT CHAT AREA -->
+    <section class="chat-main">
+
+       
+<div class="chatbot-heading">
+
+    <button type="button" id="toggleSidebar" class="toggle-sidebar-btn" title="Hide Sidebar">
+        ☰
+    </button>
+
+    <div class="chatbot-heading-text">
+        <h2>💬 Chat with Your AI Tutor</h2>
+        <p>Practice English, ask questions and improve every day!</p>
+    </div>
+
+</div>
+
+
+        <section class="chat-window">
+
+            <div class="chat-messages" id="chatMessages">
+
+                {% for msg in messages %}
+
+                <div class="chat-message {% if msg.role == 'assistant' %}bot-message{% else %}user-message{% endif %}">
+
+                    <div class="chat-avatar">
+                        {% if msg.role == 'assistant' %}🤖{% else %}👩{% endif %}
+                    </div>
+
+                    <div class="message-content">
+                        <strong>
+                            {% if msg.role == 'assistant' %}LinguaMate AI{% else %}You{% endif %}
+                        </strong>
+
+                        <div class="message-body {% if msg.role == 'assistant' %}bot-response{% endif %}">
+                            {% if msg.role == 'assistant' %}
+                                {{ msg.content }}
+                            {% else %}
+                                {{ msg.content }}
+                            {% endif %}
+                        </div>
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <div class="chat-message bot-message">
+                    <div class="chat-avatar">🤖</div>
+                    <div class="message-content">
+                        <strong>LinguaMate AI</strong>
+                        <p>Hello! 👋 I'm your personal language tutor.
+                        Ask me anything about English. Let's learn together!</p>
+                    </div>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <form id="chatForm" class="chat-input-area">
+                {% csrf_token %}
+
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Type your message here..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">Send ➤</button>
+
+            </form>
+
+        </section>
+
+    </section>
+
+</main>
+
+
+    <footer>
+        <p>Made with love by LinguaMate ❤️</p>
+        <p>Learn. Practice. Improve.</p>
+    </footer>
+
+   
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+
+    const savedTheme = localStorage.getItem("linguamate-theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+        themeToggle.textContent = "☀️ Light Mode";
+    }
+
+    themeToggle.addEventListener("click", function () {
+
+        document.body.classList.toggle("dark-mode");
+
+        if (document.body.classList.contains("dark-mode")) {
+            themeToggle.textContent = "☀️ Light Mode";
+            localStorage.setItem("linguamate-theme", "dark");
+        } else {
+            themeToggle.textContent = "🌙 Dark Mode";
+            localStorage.setItem("linguamate-theme", "light");
+        }
+
+    });
+
+
+    // Chatbot elements
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const chatMessages = document.getElementById("chatMessages");
+    const sendButton = chatForm.querySelector("button");
+    // Current conversation ID
+    let conversationId = "{{ conversation.id|default:'' }}";
+
+
+    // Escape HTML for safe display
+    function escapeHTML(text) {
+
+        return text.replace(/[&<>"']/g, function (character) {
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+
+            return entities[character];
+        });
+
+    }
+
+
+    // Format bold and italic text
+    function formatInline(text) {
+
+        let formatted = escapeHTML(text);
+
+        formatted = formatted.replace(
+            /\*\*(.+?)\*\*/g,
+            "<strong>$1</strong>"
+        );
+
+        formatted = formatted.replace(
+            /(?<!\*)\*([^*\n]+)\*(?!\*)/g,
+            "<em>$1</em>"
+        );
+
+        return formatted;
+
+    }
+
+
+    // Convert AI Markdown into attractive HTML
+    function formatBotMessage(text) {
+
+        const lines = text.split(/\r?\n/);
+
+        let html = "";
+        let paragraph = [];
+        let listType = null;
+
+        function closeParagraph() {
+
+            if (paragraph.length > 0) {
+                html += `<p class="bot-paragraph">${paragraph.join(" ")}</p>`;
+                paragraph = [];
+            }
+
+        }
+
+        function closeList() {
+
+            if (listType) {
+                html += listType === "ordered" ? "</ol>" : "</ul>";
+                listType = null;
+            }
+
+        }
+
+        lines.forEach(function (line) {
+
+            const trimmed = line.trim();
+
+            if (!trimmed) {
+                closeParagraph();
+                closeList();
+                return;
+            }
+
+            // Horizontal divider
+            if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+                closeParagraph();
+                closeList();
+                html += '<hr class="bot-divider">';
+                return;
+            }
+
+            // Headings
+            const heading = trimmed.match(/^#{1,6}\s+(.+)$/);
+
+            if (heading) {
+
+                closeParagraph();
+                closeList();
+
+                html += `
+                    <h4 class="bot-heading">
+                        ✨ ${formatInline(heading[1])}
+                    </h4>
+                `;
+
+                return;
+            }
+
+            // Bullet points
+            const bullet = trimmed.match(/^[-*+]\s+(.+)$/);
+
+            if (bullet) {
+
+                closeParagraph();
+
+                if (listType !== "unordered") {
+                    closeList();
+                    html += '<ul class="bot-list">';
+                    listType = "unordered";
+                }
+
+                html += `<li>${formatInline(bullet[1])}</li>`;
+                return;
+
+            }
+
+            // Numbered points
+            const numbered = trimmed.match(/^\d+[.)]\s+(.+)$/);
+
+            if (numbered) {
+
+                closeParagraph();
+
+                if (listType !== "ordered") {
+                    closeList();
+                    html += '<ol class="bot-list">';
+                    listType = "ordered";
+                }
+
+                html += `<li>${formatInline(numbered[1])}</li>`;
+                return;
+
+            }
+
+            closeList();
+            paragraph.push(formatInline(trimmed));
+
+        });
+
+        closeParagraph();
+        closeList();
+
+        return html;
+
+    }
+
+
+    // Create chat message
+    function addMessage(text, sender) {
+
+        const messageDiv = document.createElement("div");
+        messageDiv.classList.add("chat-message", sender + "-message");
+
+        const avatar = document.createElement("div");
+        avatar.classList.add("chat-avatar");
+        avatar.textContent = sender === "bot" ? "🤖" : "👩";
+
+        const content = document.createElement("div");
+        content.classList.add("message-content");
+
+        const name = document.createElement("strong");
+        name.textContent = sender === "bot" ? "LinguaMate AI" : "You";
+
+        const messageBody = document.createElement("div");
+        messageBody.classList.add("message-body");
+
+        if (sender === "bot") {
+
+            messageBody.classList.add("bot-response");
+            messageBody.innerHTML = formatBotMessage(text);
+
+        } else {
+
+            messageBody.textContent = text;
+
+        }
+
+        content.appendChild(name);
+        content.appendChild(messageBody);
+
+        messageDiv.appendChild(avatar);
+        messageDiv.appendChild(content);
+
+        chatMessages.appendChild(messageDiv);
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    }
+
+
+    // Send message to Gemini
+    
+chatForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const message = chatInput.value.trim();
+
+    if (!message) return;
+
+    addMessage(message, "user");
+
+    chatInput.value = "";
+    sendButton.disabled = true;
+    sendButton.textContent = "Sending...";
+
+    const typing = document.createElement("div");
+    typing.classList.add("chat-message", "bot-message", "typing-message");
+
+    typing.innerHTML = `
+        <div class="chat-avatar">🤖</div>
+        <div class="message-content">
+            <strong>LinguaMate AI</strong>
+            <p class="typing-dots"><span>.</span><span>.</span><span>.</span></p>
+        </div>
+    `;
+
+    chatMessages.appendChild(typing);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    try {
+
+        const csrfToken = document.querySelector(
+            '[name=csrfmiddlewaretoken]'
+        )?.value;
+
+        const response = await fetch("/chatbot/api/", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrfToken
+            },
+
+            body: JSON.stringify({
+                message: message,
+                conversation_id: conversationId || null
+            })
+
+        });
+
+        const data = await response.json();
+
+        typing.remove();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Something went wrong.");
+        }
+
+        conversationId = data.conversation_id;
+
+        addMessage(data.reply, "bot");
+
+        // Update URL when first conversation is created
+        if (!new URLSearchParams(window.location.search).has("chat")) {
+            const newUrl = new URL(window.location.href);
+            newUrl.searchParams.set("chat", conversationId);
+            window.history.replaceState({}, "", newUrl);
+        }
+
+    } catch (error) {
+
+        typing.remove();
+
+        addMessage(
+            "Sorry! I couldn't respond right now. " + error.message,
+            "bot"
+        );
+
+    } finally {
+
+        sendButton.disabled = false;
+        sendButton.textContent = "Send ➤";
+        chatInput.focus();
+
+    }
+
+});
+
+
+
+    
+// New Conversation functionality
+const newChatBtn = document.getElementById("newChatBtn");
+
+newChatBtn.addEventListener("click", async function () {
+
+    newChatBtn.disabled = true;
+    newChatBtn.textContent = "Starting...";
+
+    try {
+
+        const csrfToken = document.querySelector(
+            '[name=csrfmiddlewaretoken]'
+        )?.value;
+
+        const response = await fetch("/chatbot/new/", {
+
+            method: "POST",
+
+            headers: {
+                "X-CSRFToken": csrfToken
+            }
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to start a new chat.");
+        }
+
+        const newUrl = new URL("/chatbot/", window.location.origin);
+
+        newUrl.searchParams.set("chat", data.conversation_id);
+
+        if (new URLSearchParams(window.location.search).get("widget") === "1") {
+            newUrl.searchParams.set("widget", "1");
+        }
+
+        window.location.href = newUrl.toString();
+
+    } catch (error) {
+
+        alert("Something went wrong: " + error.message);
+
+        newChatBtn.disabled = false;
+        newChatBtn.textContent = "+ New Chat";
+
+    }
+
+});
+
+
+// Delete individual conversation
+document.querySelectorAll(".delete-chat-btn").forEach(function(button) {
+
+    button.addEventListener("click", async function() {
+
+        const chatId = this.dataset.id;
+
+        if (!confirm("Are you sure you want to delete this conversation?")) {
+            return;
+        }
+
+        try {
+
+            const csrfToken = document.querySelector(
+                '[name=csrfmiddlewaretoken]'
+            )?.value;
+
+            const response = await fetch(`/chatbot/delete/${chatId}/`, {
+
+                method: "POST",
+
+                headers: {
+                    "X-CSRFToken": csrfToken
+                }
+
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Unable to delete chat.");
+            }
+
+            if (String(conversationId) === String(chatId)) {
+
+                const newUrl = new URL("/chatbot/", window.location.origin);
+
+                if (new URLSearchParams(window.location.search).get("widget") === "1") {
+                    newUrl.searchParams.set("widget", "1");
+                }
+
+                window.location.href = newUrl.toString();
+
+            } else {
+
+                button.closest(".history-item").remove();
+
+            }
+
+        } catch (error) {
+
+            alert("Unable to delete conversation: " + error.message);
+
+        }
+
+    });
+
+});
+
+// ChatGPT Style Sidebar Toggle
+
+const toggleSidebar = document.getElementById("toggleSidebar");
+const chatLayout = document.querySelector(".chat-layout");
+
+toggleSidebar.addEventListener("click", function () {
+
+    chatLayout.classList.toggle("sidebar-collapsed");
+
+    if (chatLayout.classList.contains("sidebar-collapsed")) {
+        toggleSidebar.title = "Show Sidebar";
+    } else {
+        toggleSidebar.title = "Hide Sidebar";
+    }
+
+});
+</script>
+</body>
+</html>

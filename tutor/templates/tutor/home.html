@@ -1,0 +1,649 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaMate | Your AI Language Tutor</title>
+    <link rel="stylesheet" href="{% static 'tutor/style.css' %}">
+</head>
+
+<body>
+
+    <!-- HOMEPAGE APP LAYOUT -->
+    <div class="home-app-layout" id="homeAppLayout">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="home-sidebar" id="homeSidebar">
+
+            <div class="home-sidebar-top">
+
+                <div class="home-sidebar-brand">
+                    <span>📖</span>
+                    <h2>LinguaMate</h2>
+                </div>
+
+                <a href="{% url 'chatbot' %}" class="home-new-chat">
+                    + New Chat
+                </a>
+
+            </div>
+
+            <!-- SIDEBAR MENU -->
+            <div class="home-sidebar-menu">
+
+                <a href="{% url 'home' %}" class="home-menu-item">
+                    🏠 <span>Home</span>
+                </a>
+
+                <a href="#practice-section" class="home-menu-item">
+                    ✍️ <span>Sentence Correction</span>
+                </a>
+
+                <a href="{% url 'chatbot' %}" class="home-menu-item">
+                    💬 <span>AI Tutor</span>
+                </a>
+
+            </div>
+
+            <!-- SIDEBAR BOTTOM -->
+            <div class="home-sidebar-history">
+
+                <h4>My Learning</h4>
+
+                <p>Your learning journey starts here!</p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- RIGHT SIDE MAIN CONTENT -->
+        <div class="home-main-content">
+
+            <!-- SIDEBAR TOGGLE -->
+            <button
+                type="button"
+                id="homeSidebarToggle"
+                class="home-sidebar-toggle"
+                title="Hide Sidebar"
+                aria-label="Toggle sidebar">
+                ☰
+            </button>
+
+
+            <!-- MAIN HEADER -->
+            <header id="mainHeader">
+
+                <div class="header-content">
+
+                    <div class="brand">
+
+                        <div class="logo-icon">
+
+                            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+
+                                <defs>
+                                    <linearGradient id="logoGradient" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#9876e8"/>
+                                        <stop offset="100%" stop-color="#e18bd2"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <path d="M7 17 Q20 11 32 21 Q44 11 57 17 L57 49 Q44 43 32 53 Q20 43 7 49 Z"
+                                      fill="url(#logoGradient)" stroke="#49346d"
+                                      stroke-width="2.5" stroke-linejoin="round"/>
+
+                                <path d="M32 21 V53" stroke="#fff" stroke-width="2.5"/>
+
+                                <path d="M13 24 Q22 21 28 27 M13 31 Q22 28 28 34
+                                         M51 24 Q42 21 36 27 M51 31 Q42 28 36 34"
+                                      fill="none" stroke="#fff" stroke-width="2"
+                                      stroke-linecap="round"/>
+
+                                <path d="M48 5 L50 11 L56 13 L50 15 L48 21 L46 15 L40 13 L46 11 Z"
+                                      fill="#f4b5e5"/>
+
+                            </svg>
+
+                        </div>
+
+                        <h1>LinguaMate</h1>
+
+                        <span>Welcome to LinguaMate!</span>
+
+                    </div>
+
+                    <div class="header-right">
+
+                        <p>Your Personal AI Language Learning Assistant</p>
+
+                        <button id="themeToggle" type="button">
+                            🌙 Dark Mode
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <main>
+
+                <!-- HERO SECTION -->
+                <section class="hero-section">
+
+                    <div class="hero-content">
+
+                        <div class="hero-badge">
+                            ✨ YOUR PERSONAL AI LANGUAGE COMPANION
+                        </div>
+
+                        <h2>
+                            Speak Better.<br>
+                            <span>Learn Smarter.</span>
+                            Grow Confidently.
+                        </h2>
+
+                        <p class="intro-text">
+                            Learn new languages, improve your English,
+                            and express yourself with confidence.
+                            Your journey to better communication starts here!
+                        </p>
+
+                        <div class="hero-buttons">
+
+                            <a href="#practice-section" class="hero-btn primary-btn">
+                                Start Learning <span>→</span>
+                            </a>
+
+                            <a href="{% url 'chatbot' %}" class="hero-btn secondary-btn">
+                                Meet Your AI Tutor 💬
+                            </a>
+
+                        </div>
+
+                        <div class="hero-highlights">
+
+                            <div>
+                                <strong>01</strong>
+                                <span>Learn</span>
+                            </div>
+
+                            <div>
+                                <strong>02</strong>
+                                <span>Practice</span>
+                            </div>
+
+                            <div>
+                                <strong>03</strong>
+                                <span>Improve</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- HERO VISUAL -->
+                    <div class="hero-visual">
+
+                        <div class="floating-orbit orbit-one"></div>
+                        <div class="floating-orbit orbit-two"></div>
+
+                        <div class="hero-art-card">
+
+                            <div class="art-top">
+                                <span>✦</span>
+                                <span>YOUR DAILY DOSE OF LEARNING</span>
+                            </div>
+
+                            <div class="art-book">📖</div>
+
+                            <h3>Words open worlds.</h3>
+
+                            <p>Every new word brings you closer to fluency.</p>
+
+                            <div class="art-tags">
+                                <span>English</span>
+                                <span>Spanish</span>
+                                <span>French</span>
+                            </div>
+
+                        </div>
+
+                        <div class="floating-note note-one">
+                            💜 Keep Growing
+                        </div>
+
+                        <div class="floating-note note-two">
+                            ✨ You Got This!
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- LANGUAGE SELECTION -->
+                <section class="language-section">
+
+                    <div class="section-heading">
+
+                        <span class="section-kicker">EXPLORE & DISCOVER</span>
+
+                        <h2>Choose Your Learning Language 🌍</h2>
+
+                        <p>Pick a language and begin your learning journey.</p>
+
+                    </div>
+
+                    <label for="language">Select Language:</label>
+
+                    <select id="language">
+
+                        <option value="english">English</option>
+                        <option value="spanish">Spanish</option>
+                        <option value="french">French</option>
+                        <option value="german">German</option>
+
+                    </select>
+
+                </section>
+
+
+                <!-- SENTENCE CORRECTION -->
+                <section class="practice-section" id="practice-section">
+
+                    <div class="section-heading">
+
+                        <span class="section-kicker">YOUR PRACTICE SPACE</span>
+
+                        <h2>Let's Improve Your English ✍️</h2>
+
+                        <p>Write a sentence and let your AI tutor help you improve it.</p>
+
+                    </div>
+
+
+                    <form method="POST" class="practice-form">
+
+                        {% csrf_token %}
+
+                        <label for="learning_level">
+                            Choose Your Learning Level:
+                        </label>
+
+                        <select name="learning_level" id="learning_level" required>
+
+                            <option value="beginner" {% if learning_level == "beginner" %}selected{% endif %}>
+                                🌱 Beginner
+                            </option>
+
+                            <option value="intermediate" {% if learning_level == "intermediate" %}selected{% endif %}>
+                                🌿 Intermediate
+                            </option>
+
+                            <option value="advanced" {% if learning_level == "advanced" %}selected{% endif %}>
+                                🚀 Advanced
+                            </option>
+
+                        </select>
+
+
+                        <label for="userSentence">Your Sentence:</label>
+
+                        <textarea
+                            id="userSentence"
+                            name="sentence"
+                            rows="5"
+                            placeholder="Example: I am go to college yesterday..."
+                            required
+                        ></textarea>
+
+                        <button type="submit" class="check-button">
+                            Check My Sentence ✨
+                        </button>
+
+                    </form>
+
+
+                    <!-- AI RESULT -->
+                    {% if corrected_sentence %}
+
+                    <div class="result">
+
+                        <h3>✨ AI Sentence Analysis</h3>
+
+                        <div class="mistake-summary">
+
+                            <h4>📊 Your Mistake Summary</h4>
+
+                            <p>
+                                You made
+                                <strong>{{ mistakes_count }}</strong>
+                                mistake(s) in this sentence.
+                            </p>
+
+                        </div>
+
+
+                        <div class="original">
+
+                            <h4>Original Sentence</h4>
+
+                            <p>{{ original_sentence }}</p>
+
+                        </div>
+
+
+                        <div class="corrected">
+
+                            <h4>Corrected Sentence</h4>
+
+                            <p>{{ corrected_sentence }}</p>
+
+                        </div>
+
+
+                        <div class="mistakes-section">
+
+                            <h4>🔍 Mistakes Found</h4>
+
+                            {% if mistakes %}
+
+                                {% for mistake in mistakes %}
+
+                                <div class="mistake-card">
+
+                                    <p>
+                                        <strong>Incorrect:</strong>
+                                        <span class="wrong-word">{{ mistake.original }}</span>
+                                    </p>
+
+                                    <p>
+                                        <strong>Correct:</strong>
+                                        <span class="right-word">{{ mistake.correction }}</span>
+                                    </p>
+
+                                    <p>
+                                        <strong>Why?</strong>
+                                        {{ mistake.reason }}
+                                    </p>
+
+                                </div>
+
+                                {% endfor %}
+
+                            {% else %}
+
+                                <p>Great! No mistakes found. Keep learning! 🎉</p>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="explanation">
+
+                            <h4>What Were Your Mistakes?</h4>
+
+                            <p>{{ explanation }}</p>
+
+                        </div>
+
+
+                        <div class="why-correct">
+
+                            <h4>Why Is This Correct?</h4>
+
+                            <p>{{ why_correct }}</p>
+
+                        </div>
+
+
+                        <div class="learning-tip">
+
+                            <h4>Learning Tip 💡</h4>
+
+                            <p>{{ learning_tip }}</p>
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- ERROR MESSAGE -->
+                    {% if error_message %}
+
+                    <div class="result error-result">
+
+                        <h3>AI Error</h3>
+
+                        <p>{{ error_message }}</p>
+
+                    </div>
+
+                    {% endif %}
+
+                </section>
+
+            </main>
+
+
+            <!-- FLOATING AI TUTOR BUTTON -->
+            <button id="aiTutorToggle" class="ai-tutor-floating-btn" type="button">
+
+                <span class="ai-tutor-icon">💬</span>
+                <span>AI Tutor</span>
+
+            </button>
+
+
+            <!-- SLIDE-OUT AI TUTOR PANEL -->
+            <div id="aiTutorPanel" class="ai-tutor-panel">
+
+                <div class="ai-tutor-panel-header">
+
+                    <div class="ai-tutor-panel-title">
+
+                        <span>🤖</span>
+
+                        <div>
+                            <h3>LinguaMate AI Tutor</h3>
+                            <p>Your personal English companion</p>
+                        </div>
+
+                    </div>
+
+                    <button id="closeAiTutor" type="button" aria-label="Close chatbot">
+                        ✕
+                    </button>
+
+                </div>
+
+
+                <iframe
+                    id="aiTutorFrame"
+                    src="{% url 'chatbot' %}?widget=1"
+                    title="LinguaMate AI Tutor"
+                    loading="lazy">
+                </iframe>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer>
+
+                <p>Made with love by LinguaMate ❤️</p>
+
+                <p>Learn. Practice. Improve.</p>
+
+            </footer>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // HEADER SCROLL EFFECT
+
+        const header = document.getElementById("mainHeader");
+
+        window.addEventListener("scroll", function () {
+
+            if (window.scrollY > 20) {
+                header.classList.add("scrolled");
+            } else {
+                header.classList.remove("scrolled");
+            }
+
+        });
+
+
+        // LIGHT AND DARK MODE
+
+        const themeToggle = document.getElementById("themeToggle");
+
+        const savedTheme = localStorage.getItem("linguamate-theme");
+
+        if (savedTheme === "dark") {
+
+            document.body.classList.add("dark-mode");
+
+            themeToggle.textContent = "☀️ Light Mode";
+
+        }
+
+        themeToggle.addEventListener("click", function () {
+
+            document.body.classList.toggle("dark-mode");
+
+            if (document.body.classList.contains("dark-mode")) {
+
+                themeToggle.textContent = "☀️ Light Mode";
+
+                localStorage.setItem("linguamate-theme", "dark");
+
+            } else {
+
+                themeToggle.textContent = "🌙 Dark Mode";
+
+                localStorage.setItem("linguamate-theme", "light");
+
+            }
+
+        });
+
+
+        // SIDEBAR COLLAPSE / EXPAND
+
+        const homeAppLayout = document.getElementById("homeAppLayout");
+
+        const homeSidebarToggle = document.getElementById("homeSidebarToggle");
+
+        homeSidebarToggle.addEventListener("click", function () {
+
+            homeAppLayout.classList.toggle("home-sidebar-collapsed");
+
+            if (homeAppLayout.classList.contains("home-sidebar-collapsed")) {
+
+                homeSidebarToggle.title = "Show Sidebar";
+
+            } else {
+
+                homeSidebarToggle.title = "Hide Sidebar";
+
+            }
+
+        });
+
+
+        // SMOOTH REVEAL ANIMATION ON SCROLL
+
+        const revealItems = document.querySelectorAll(
+            ".hero-content, .hero-visual, .language-section, .practice-section"
+        );
+
+        const revealObserver = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("revealed");
+
+                    revealObserver.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, { threshold: 0.12 });
+
+
+        revealItems.forEach(item => {
+
+            item.classList.add("reveal-item");
+
+            revealObserver.observe(item);
+
+        });
+
+
+        // CLEAR PREVIOUS AI ANALYSIS WHEN STARTING A NEW SENTENCE
+
+        const sentenceInput = document.getElementById("userSentence");
+
+        sentenceInput.addEventListener("input", function () {
+
+            const previousResults = document.querySelectorAll(".result");
+
+            previousResults.forEach(result => {
+
+                result.style.display = "none";
+
+            });
+
+        });
+
+
+        // FLOATING AI TUTOR CHATBOT
+
+        const aiTutorToggle = document.getElementById("aiTutorToggle");
+
+        const aiTutorPanel = document.getElementById("aiTutorPanel");
+
+        const closeAiTutor = document.getElementById("closeAiTutor");
+
+
+        aiTutorToggle.addEventListener("click", function () {
+
+            aiTutorPanel.classList.add("active");
+
+            aiTutorToggle.classList.add("hidden");
+
+        });
+
+
+        closeAiTutor.addEventListener("click", function () {
+
+            aiTutorPanel.classList.remove("active");
+
+            aiTutorToggle.classList.remove("hidden");
+
+        });
+
+    </script>
+
+</body>
+</html>
